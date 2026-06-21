@@ -1,0 +1,12 @@
+from django.contrib import admin
+from .models import Profile
+
+@admin.register(Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ['user', 'balance', 'address']
+    search_fields = ['user__username']
+
+
+from .models import Blog
+
+admin.site.register(Blog)

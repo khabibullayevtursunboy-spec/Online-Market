@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="py-5 bg-light">
+  <div class="container py-5">
+
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold" style="color: #222;">Bizning Brendlar</h2>
+      <p class="text-muted">Do'konimizdagi barcha hamkor va eng sara brendlar ro'yxati</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      {% for brand in brands %}
+      <div class="col">
+        <div class="card h-100 p-4 border-0 shadow-sm rounded-4 bg-white text-center">
+          <div class="brand-logo mb-3 d-flex align-items-center justify-content-center" style="height: 100px;">
+            {% if brand.image %}
+              <img src="{{ brand.image.url }}" class="img-fluid rounded" style="max-height: 80px; object-fit: contain;" alt="{{ brand.name }}">
+            {% else %}
+              <img src="/static/images/default-brand.png" class="img-fluid rounded" style="max-height: 80px; object-fit: contain;" alt="{{ brand.name }}">
+            {% endif %}
+          </div>
+          <h4 class="card-title h5 text-dark fw-bold mb-1">{{ brand.name }}</h4>
+          {% if brand.description %}
+            <p class="text-muted small mb-0">{{ brand.description }}</p>
+          {% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <p class="text-muted fs-5">Hozircha brendlar qo'shilmagan 😔</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+{% endblock %}
